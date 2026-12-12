@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "engine": "codex-theme-studio",
+  "id": "diana-porcelain",
+  "displayName": "归航 · 地月通信",
+  "version": "5.3.0",
+  "css": "theme.css",
+  "art": "background.png",
+  "design": {
+    "mode": "light",
+    "direction": "custom",
+    "palette": {
+      "accent": "#244BB4",
+      "support": "#955B0D",
+      "surface": "#FFFCF5",
+      "ink": "#272A32"
+    },
+    "shape": {
+      "radius": 14,
+      "shadow": "soft"
+    }
+  },
+  "appearance": {
+    "designedFor": "light",
+    "switchPolicy": "prompt",
+    "message": "This theme is designed for Codex light appearance. Switch Codex to light mode if native surfaces look mixed."
+  },
+  "quality": {
+    "score": 100,
+    "grade": "excellent",
+    "minimumRatio": 1.66,
+    "checks": [
+      {
+        "id": "body",
+        "ratio": 14,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "panelText",
+        "ratio": 14.23,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "secondaryText",
+        "ratio": 4.65,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "accent",
+        "ratio": 7.6,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "id": "support",
+        "ratio": 5.51,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "id": "accentText",
+        "ratio": 7.66,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "border",
+        "ratio": 1.66,
+        "target": 1.5,
+        "pass": true
+      }
+    ]
+  },
+  "corrections": [],
+  "background": {
+    "source": "generated",
+    "position": "right bottom",
+    "veil": 0.8,
+    "prompt": "暖白底，钴蓝、金色平行折线连接界面和固定尺寸的侧面肖像。"
+  },
+  "decorations": {
+    "density": "standard",
+    "sidebarWidget": {
+      "enabled": false,
+      "content": "static",
+      "icon": "✦",
+      "eyebrow": "DIANA / 04",
+      "title": "LUNAR ORBIT",
+      "caption": "Diana"
+    },
+    "cornerCard": {
+      "enabled": true,
+      "content": "static",
+      "icon": "✧",
+      "eyebrow": "PRAGMATA",
+      "title": "DIANA",
+      "caption": "D-I-0336-7"
+    }
+  },
+  "copy": {
+    "brandTitle": "归航 · 地月通信",
+    "brandSubtitle": "Codex Theme Studio",
+    "signature": "DIANA   /   D-I-0336-7",
+    "tagline": "DIANA   /   D-I-0336-7",
+    "projectPrefix": "选择项目 · ",
+    "projectLabel": "选择项目",
+    "ribbon": "✧"
+  },
+  "baseTheme": {
+    "mode": "light",
+    "codeTheme": "codex",
+    "accent": "#244BB4",
+    "contrast": 140,
+    "ink": "#272A32",
+    "surface": "#FFFCF5",
+    "opaqueWindows": true,
+    "fonts": {
+      "windowsCode": "Cascadia Code",
+      "windowsUi": "Microsoft YaHei UI",
+      "macCode": "SF Mono",
+      "macUi": "PingFang SC"
+    },
+    "semanticColors": {
+      "diffAdded": "#CDEBD9",
+      "diffRemoved": "#F4CCD3",
+      "skill": "#955B0D"
+    }
+  }
+}

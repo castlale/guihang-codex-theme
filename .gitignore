@@ -1,0 +1,15 @@
+node_modules/
+qa/
+dist/
+*.log
+*.err
+*.bak
+*.tmp
+.env*
+*.key
+*.pem
+*.pfx
+state.json
+diana-porcelain.v1.json
+.DS_Store
+Thumbs.db

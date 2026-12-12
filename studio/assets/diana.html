@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归航 · 主题控制面板</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1746bb;--ink:#172941;--line:#dfdfd8;--muted:#586378;font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:#f6f4ee}
+body,h1,h2,p{margin:0}
+body{display:grid;min-height:100vh;align-content:center;padding:clamp(16px,4vw,70px)}
+body[data-accent=ink]{--blue:#24456d}
+button,select{font:inherit;color:inherit;background:none;cursor:pointer;border:none}
+button{border-radius:10px;min-height:42px;padding:8px 14px;font-weight:550;font-size:14px}
+button:disabled,select:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #6386ce;outline-offset:3px}
+[hidden]{display:none!important}
+main{width:min(1020px,100%);margin:auto;background:#fffefb;display:grid;grid-template-columns:295px minmax(0,1fr);border:1px solid #dcdad2;border-radius:24px;box-shadow:0 20px 60px -35px #33362d45,inset 0 1px white;overflow:hidden}
+aside{position:relative;isolation:isolate;background:linear-gradient(153deg,#f2f0e8,#faf7ee 62%,#eee9de);padding:37px 26px 269px;border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--blue);font:bold 12px/1.4 "Segoe UI";letter-spacing:.15em}
+.mark{width:27px;height:15px;transform:skew(-26deg);background:linear-gradient(90deg,var(--blue) 58%,transparent 58% 70%,#e9a735 70%);margin-left:5px}
+h1{font-size:39px;line-height:1.2;letter-spacing:.1em;margin:25px 0 6px}
+.sub,small,#note{color:var(--muted);font-size:13px}
+nav{display:grid;gap:7px;margin:33px 0 18px}
+nav button{display:flex;align-items:center;gap:13px;text-align:left;padding:12px 17px;font-size:15px}
+button:enabled:hover{background-color:#16345c0a}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--blue);color:white;box-shadow:0 4px 12px #123f961a}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65}
+.art{position:absolute;inset:auto 0 0;height:255px;overflow:hidden;z-index:-1}
+.art img{width:302px;position:absolute;right:0;bottom:0}
+.art svg{width:310px;height:230px;stroke:#4a639d;stroke-width:1;opacity:.45}
+.art:before{content:"";position:absolute;bottom:29px;left:0;right:0;height:13px;background:linear-gradient(var(--blue) 46%,transparent 46% 65%,#e9a735 65%)}
+article{display:flex;flex-direction:column;padding:32px clamp(20px,4vw,48px) 28px;min-height:670px}
+header,footer,.row,.line,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:21px;flex-wrap:wrap}
+header button{border:1px solid #d6d9dd;display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff}
+header svg{width:16px;height:16px}
+#pause{color:var(--blue);border-color:#bccbee}
+#pause[aria-pressed=true]{background:var(--blue);color:#fff}
+h2{font-size:26px;line-height:1.4;margin:26px 0 4px;font-weight:650}
+section>p{color:var(--muted);font-size:14px;margin-bottom:12px}
+.row{border-bottom:1px solid #ebeae6;min-height:75px;padding:12px 0}
+.row b,.row small{display:block}
+.row b{font-weight:600}
+.row small{margin-top:3px;line-height:1.5}
+label.row{cursor:pointer}
+select{font-size:14px;min-width:112px;border:1px solid #d2d5d9;border-radius:9px;padding:9px 10px;background:#fffeff;color:var(--blue)}
+input{margin:0;appearance:none;flex-shrink:0;cursor:pointer;width:42px;height:24px;background:#c4c8cd;border-radius:15px;padding:3px}
+input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #26314c50}
+input:checked{background:var(--blue)}
+input:checked:before{transform:translateX(18px)}
+input:disabled{opacity:.45}
+footer{flex-wrap:wrap;margin-top:auto;padding-top:20px}
+.primary,.primary:enabled:hover{background:var(--blue);color:white;padding:10px 22px}
+.primary:enabled:hover{filter:brightness(.92)}
+#note{max-width:300px}
+#note.error{color:#a53517}
+#readout{margin:15px 0}
+.track{height:13px;border-radius:7px;background:#e4eaf4;overflow:hidden;margin:7px 0 14px}
+.fill{height:100%;background:linear-gradient(0deg,#1746bb,#5786dc);transform-origin:left;border-radius:0 7px 7px 0}
+.line b{color:var(--blue)}
+.swatches{display:flex;gap:6px;align-items:center;margin-top:25px}
+.swatches i{width:34px;height:17px;border-radius:5px;border:1px solid #0e193314}
+.swatches small{margin-left:6px}
+@media(prefers-reduced-motion:no-preference){
+ body:not([data-pause=true]) .fill{transition:transform 320ms ease-out}
+}
+@media(max-width:850px){
+ body{padding:10px;align-content:start}main{display:block;border-radius:15px}
+ aside{padding:20px 20px 10px;border-right:none;border-bottom:1px solid var(--line)}
+ .art{height:145px}.art img{width:162px}.art svg,.art:before{display:none}
+ h1{font-size:28px;margin:10px 0 0}.sub{display:none}
+ nav{display:flex;margin:17px 0 0}nav button{font-size:14px;padding:8px 12px;background:#fffdfa;gap:6px}
+ article{padding:16px;min-height:510px}header button{font-size:13px;padding:6px 9px}header{padding-bottom:12px}
+ .row small{font-size:12px}footer{gap:6px}h2{font-size:22px;margin-top:20px}
+}
+@media(max-width:480px){nav svg,header svg{display:none}nav button{font-size:13px;padding:6px 10px}.actions{gap:3px}header{gap:4px}.art img{width:138px}.swatches{flex-wrap:wrap}select{min-width:95px}footer button{font-size:13px}}
+body,button,input,select,option,.brand{font-family:"AaManYuShouXieTijf","Aa漫语手写体（简繁）","Microsoft YaHei UI",sans-serif}
+</style>
+<main>
+<aside><div class="brand"><i class="mark"></i>DIANA / 04</div>
+<h1>归航</h1><p class="sub">地月通信　·　Codex 浅色主题</p>
+<nav aria-label="面板分区">
+<button aria-pressed="true" data-target="look"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>外观</button>
+<button aria-pressed="false" data-target="motion"><svg viewBox="0 0 24 24"><path d="M2 7q5-5 10 0t10 0M2 12q5-5 10 0t10 0M2 17q5-5 10 0t10 0"/></svg>动效</button>
+<button aria-pressed="false" data-target="usage"><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0ZM12 14l4-5"/><circle cx="12" cy="14" r="1.4"/></svg>额度与状态</button>
+</nav>
+<div class="art"><svg viewBox="0 0 310 230"><circle cx="174" cy="158" r="142"/><path d="M12 158h45M174 5v22"/><circle cx="42" cy="106" r="4" fill="#e6a439" stroke="none"/></svg><img alt="" hidden></div>
+</aside>
+<article>
+<header><button id="pause" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg><span>暂停所有动效</span></button><button id="undo">恢复上次设置</button></header>
+<section id="look"><h2>外观</h2><p>用暖白区分层次，蓝色指引当前操作。</p>
+<div class="swatches"><i style="background:#f3f0e9"></i><i style="background:#fffcf5"></i><i style="background:#fffefb"></i><i style="background:var(--blue)"></i><i style="background:#edac3f"></i><small>侧栏、画布、输入框与强调色</small></div></section>
+<section id="motion" hidden><h2>动效</h2><p>首页保留水波，会话页仅响应操作。遵循系统的减弱动效设置。</p></section>
+<section id="usage" hidden><h2>额度与状态</h2><p>液位表示账户剩余额度，满格代表剩余 100%。</p><div id="readout"></div><small id="stamp"></small><div class="row"><span id="summary"></span><button id="defaults">恢复默认</button></div></section>
+<footer><div id="note" role="status">正在连接本机主题管理器…</div><div class="actions"><button id="cancel">取消试用</button><button id="save" class="primary">保存设置</button></div></footer>
+</article></main>
+<script>
+const $=s=>document.querySelector(s),owner=crypto.randomUUID(),token=location.hash.slice(1);
+const fields={},labels={};
+const spec=[
+ ['look','ceramic','暖白陶瓷','让输入框略高于画布，保留一层轮廓。'],
+ ['look','portrait','戴安娜肖像','仅在宽屏首页、右侧有足够空位时显示。'],
+ ['look','accent','强调色','用于选中、焦点和主要操作。',{cobalt:'钴蓝',ink:'墨蓝'}],
+ ['motion','water','字符水波','轻柔约 22 帧，清晰最高 30 帧。输入时暂停。',{off:'关闭',still:'静态',light:'轻柔',full:'清晰'}],
+ ['motion','caret','平滑输入光标','跟随输入、方向键与点击，组词时保留系统光标。'],
+ ['motion','stream','流式文字渐显','新增文字分批显现，跳过历史段落与代码。'],
+ ['usage','quota','液态额度显示','仅使用本机只读额度数据，不保存额度历史。'],
+ ['usage','sidebar','侧栏摘要','侧栏无空位时，◐ 按钮显示首个可用窗口的剩余百分比。']
+];
+for(const [target,key,title,hint,choices] of spec){
+ const row=document.createElement('label');row.className="row";
+ const span=document.createElement('span'),b=document.createElement('b'),small=document.createElement('small');
+ b.textContent=title;small.textContent=hint;span.append(b,small);
+ const c=document.createElement(choices?'select':'input');c.setAttribute('aria-label',title);
+ if(choices){for(const [k,v] of Object.entries(choices))c.add(new Option(v,k))}
+ else {c.type='checkbox';c.setAttribute('role','switch')}
+ c.onchange=()=>send('preview',{...draft,[key]:choices?c.value:c.checked});
+ fields[key]=c;labels[key]=row;row.append(span,c);
+ const parent=$('#'+target);
+ parent.insertBefore(row,parent.querySelector('.swatches,#readout'));
+}
+let draft,saved,defaults,version,trial=false,busy=false,connected=false,serial=0,expiry=0;
+function note(text,error=false){$('#note').textContent=text;$('#note').classList.toggle('error',error)}
+const time=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function quota(data){
+ const box=$('#readout'),stamp=$('#stamp');
+ const stale=data?.status==='stale'||Date.now()>=data?.staleAt;
+ const entries=['primary','secondary','individual'].filter(k=>Number.isFinite(data?.[k]?.remainingPercent));
+ if(!draft?.quota||!entries.length||!['ready','stale'].includes(data?.status)){
+   box.replaceChildren();stamp.textContent=draft?.quota?'额度暂不可用':'已停止读取额度';return;
+ }
+ stamp.textContent=(stale?'已过期 · 上次更新 ':'更新时间 ')+time(data.updatedAt);
+ for(const n of [...box.children])if(!entries.includes(n.dataset.slot))n.remove();
+ for(const k of entries){
+   let el=box.querySelector('[data-slot='+k+']');
+   if(!el){el=document.createElement('div');el.dataset.slot=k;el.innerHTML='<div class="line"><span></span><b></b></div><div class="track"><div class="fill"></div></div>';box.append(el)}
+   const w=data[k],n=w.windowDurationMins;
+   const label=n?(n%1440===0?n/1440+' 天':n%60===0?n/60+' 小时':n+' 分钟'):({primary:'主额度',secondary:'次额度',individual:'个人额度'})[k];
+   el.querySelector('span').textContent=label+(w.resetsAt?' · '+time(w.resetsAt)+' 重置':'');
+   el.querySelector('b').textContent='剩余 '+w.remainingPercent+'%';
+   el.querySelector('.track').hidden=stale;
+   el.querySelector('.fill').style.transform='scaleX('+w.remainingPercent/100+')';
+ }
+}
+function lock(){
+ for(const n of document.querySelectorAll('article input,article button,article select'))n.disabled=busy||!connected;
+ if(!connected||busy)return;
+ fields.sidebar.disabled=!draft.quota;
+ $('#cancel').disabled=$('#save').disabled=!trial;
+ $('#undo').disabled=trial;
+}
+function show(){
+ for(const [key,c] of Object.entries(fields)){
+   if(c.tagName==='SELECT')c.value=draft[key];else c.checked=draft[key];
+ }
+ const pause=draft.paused;
+ document.body.dataset.pause=pause;document.body.dataset.accent=draft.accent;
+ $('#pause span').textContent=pause?'恢复主题动效':'暂停所有动效';
+ $('#pause').setAttribute('aria-pressed',pause);
+ $('#summary').textContent='地月通信 5.3.0　·　'+(pause?'已暂停':matchMedia('(prefers-reduced-motion: reduce)').matches?'系统减弱动效':'水波'+fields.water.selectedOptions[0].textContent);
+}
+async function api(action,values,keepalive=false){
+ const r=await fetch('/api/diana',{method:'POST',headers:{'x-cts-token':token,'content-type':'application/json'},body:JSON.stringify({action,values,version,owner}),keepalive,signal:AbortSignal.timeout(12000)});
+ const data=await r.json();if(!r.ok)throw Error(data.error);return data;
+}
+async function send(action,values){
+ if(busy)return;
+ const order=++serial;
+ if(action!=='status'){busy=true;lock()}
+ try{
+   const data=await api(action,values);
+   if(order!==serial)return;
+   if(data.trial&&!data.mine)throw Error('另一个面板正在试用，请稍候');
+   const changed=!connected||version!==data.revision;
+   connected=true;saved=data.saved;defaults=data.defaults;version=data.revision;trial=data.mine;
+   if(changed){
+     draft=trial?values:saved;show();
+     if(trial){expiry=Date.now()+60000;note('试用中，60 秒后自动恢复。')}
+     else note(action==='save'?'已保存到本机':action==='undo'?'已恢复上次设置':'设置已同步 · 更改后可试用');
+   }
+   quota(data.usage);
+ }catch(err){
+   if(order!==serial)return;
+   connected=false;note(err.message||'连接中断，请重新打开面板',true);
+ }finally{if(order===serial){busy=false;lock()}}
+}
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{
+ for(const item of document.querySelectorAll('nav button'))item.setAttribute('aria-pressed',item===btn);
+ for(const item of document.querySelectorAll('section'))item.hidden=item.id!==btn.dataset.target;
+ if(btn.dataset.target==='usage')send('status');
+};
+$('#pause').onclick=()=>send(trial?'preview':'save',{...draft,paused:!draft.paused});
+$('#defaults').onclick=()=>send('preview',defaults);
+$('#save').onclick=()=>send('save',draft);
+$('#undo').onclick=()=>send('undo');
+$('#cancel').onclick=()=>send('revert');
+addEventListener('pagehide',()=>{if(trial||busy)api('revert',null,true).catch(()=>{})});
+addEventListener('pageshow',e=>{if(e.persisted)send('status')});
+setInterval(()=>{if(!document.hidden)send('status')},5000);
+setInterval(()=>{if(trial&&connected&&!busy)note('试用中，'+Math.max(0,Math.ceil((expiry-Date.now())/1000))+' 秒后恢复。')},1000);
+fetch('/api/art/diana-porcelain',{headers:{'x-cts-token':token}}).then(async r=>{
+ if(!r.ok)return;const img=$('.art img');img.src=URL.createObjectURL(await r.blob());img.hidden=false;
+}).catch(()=>{});
+lock();send('status');
+</script></html>
