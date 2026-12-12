@@ -1,41 +1,64 @@
-# 归航 · 地月通信
+# 归航 · Codex 桌面主题
 
-为 Codex 桌面客户端浅色外观制作的主题。暖白底、钴蓝操作栏和金色状态标记，宽屏下在阅读区两侧展示地月轨道。
+**5.3.0**　[下载完整项目](https://github.com/castlale/guihang-codex-theme/archive/refs/heads/main.zip) · [安装与切换](#安装与切换) · [仅下载主题包](#仅下载主题包)
 
-![归航 5.3 会话页面，使用虚构的样机数据演示排版](docs/conversation.png)
+白天用暖白和钴蓝的「地月通信」，夜晚切到石墨灰和深蓝的「夜航」。两版共用一套排版和动效设置。宽屏时，两颗金色光点沿阅读区两侧的地月轨道移动。缩小窗口，轨道自动收起，给正文和输入框留出空间。
 
-*上图是离线示例。实际布局随窗口、客户端版本、系统字体和缩放变化。*
+## 夜航 · 深色
 
-## 5.3 有什么
+![夜航宽屏会话，石墨灰阅读区、蓝色表头和金色轨道信标](docs/night.png)
 
-- **会话页**　地球和月球分列两侧，空间不足时收起。两颗金色光点沿各自的弧线往返，单程约 48 秒和 39 秒。
-- **阅读和输入**　不同样式区分用户消息、执行记录、代码、引文与表格。控制栏和正文分区，代码保留等宽字体。
-- **动效**　滚动会话时光点暂停，滚动停止约 240 毫秒后继续。窗口失焦或切到后台时暂停，支持系统减少动态效果设置。
-- **新对话页**　可调节的字符水波，以及独立的人物显示选项。控制面板还可设置光标、文字渐显和可选的额度显示。
+配色取自 [PlayStation《识质存在》游戏截图](https://www.playstation.com/en-sg/games/pragmata/)。舱室的石墨灰 `#16191B` 用作背景，月面灰白 `#C3CDCB` 用于正文。外套的两种蓝色分别用于操作栏和选中项，反射光蓝 `#61B8EE` 标记交互，舷窗金 `#D8A936` 点亮轨道和发送键。
 
-## 使用完整主题
+## 地月通信 · 浅色
 
-验证环境为 Windows 桌面端和 Node.js 24。请将 Codex 外观设为浅色。以下命令在项目根目录运行，日常启动不需要安装 npm 依赖。
+![地月通信宽屏会话，同一段示例报告在暖白底色下的排版](docs/conversation.png)
 
-1. 下载完整仓库并解压，或用 Git 克隆。首次启用前先保存工作、正常退出 Codex。如果已有其他 Theme Studio 管理器运行，请先用原管理器恢复原生外观并停止服务，以免连接到旧版。
-2. 在终端运行 `npm start`。该命令通过仓库内的 Theme Studio 启用 `diana-porcelain`，需要保留本地仓库目录。
-3. 通过应用内的主题切换按钮或 `npm run panel` 打开主题设置入口。可在归航控制面板中调整、试用并保存偏好。
+暖白阅读区搭配深蓝操作栏。标题下划线、引用条和发送键沿用金色点缀，方便在两种外观间找到相同的操作位置。
 
-如果启动时提示端口已占用，请先检查旧实例。此项目不要求替换 Codex 安装目录中的文件。客户端升级可能改变界面结构，造成部分样式失效。
+### 窄窗口对照
+
+| 夜航 | 地月通信 |
+| :---: | :---: |
+| ![深色观星计划对话](docs/night-compact.png) | ![浅色观星计划对话](docs/conversation-compact.png) |
+
+以上预览由仓库内的主题样式和离线示例生成，使用虚构内容。实际布局随 Codex 版本、系统字体和缩放变化。
+
+## 安装与切换
+
+在 Windows 桌面端和 Node.js 24 上验证。使用完整项目可获得轨道动效、首页字符水波和控制面板，无需安装 npm 依赖。
+
+1. [下载项目 ZIP](https://github.com/castlale/guihang-codex-theme/archive/refs/heads/main.zip) 并解压，或克隆仓库。打开含有 `package.json` 的文件夹，在这里启动终端。
+2. 首次启用前请保存工作并正常退出 Codex。若已有其他 Theme Studio 管理器运行，请先用原管理器恢复原生外观并停止服务，避免连接到旧版。
+3. 选择下表中的一条启动命令。建议将 Codex 原生外观也设为对应的深色或浅色，让编辑器和终端与主题一致。
 
 | 操作 | 命令 |
 | --- | --- |
-| 检查当前管理器 | `node studio/scripts/theme.mjs status` |
+| 启用夜航 | `npm run night` |
+| 启用地月通信 | `npm start` |
+| 打开主题库 | `npm run panel` |
+| 检查管理器状态 | `node studio/scripts/theme.mjs status` |
 | 切回原生外观，保留管理器 | `node studio/scripts/theme.mjs native` |
 | 恢复原生外观并停止管理器 | `npm run restore` |
 
-恢复后如需关闭本次启动时启用的本地调试端口，请正常退出 Codex，再从日常入口启动。
+管理器运行时，可以从应用内的 **◐** 菜单切换版本，无需重启。两版共用光标、文字渐显、首页人物、水波和额度显示偏好。滚动时轨道光点暂停，停止滚动约 240 毫秒后继续。窗口失焦、切到后台或系统要求减少动态效果时，动效也会暂停。
 
-## 主题包与完整运行时
+**下次启动**　请保留项目目录，从这里运行对应命令。默认管理器会把上次成功启用的版本写入状态目录的 `guihang-edition.txt`。两个启动命令各自指定版本，仓库不含读取该文件的 Windows 快捷方式。从 Codex 官方图标启动不会自动加载归航。
 
-[下载 5.3.0 主题包](packages/Diana-Communication-5.3.0.codex-theme)。文件包含主题清单、样式和美术资源。完整的动效控制、滚动暂停、首页水波与控制面板依赖本仓库中的配套运行时。仅导入主题包到其他版本的 Theme Studio 时，部分功能可能无法使用。
+如果提示端口占用，请先检查旧实例。恢复原生外观后，如需关闭本次启动的本地调试端口，请正常退出 Codex，再从官方入口启动。项目不会替换 Codex 安装目录中的文件。客户端升级后，部分样式可能需要适配。
 
-## 构建与测试
+## 仅下载主题包
+
+如果已有兼容的 Theme Studio，可以直接导入 `.codex-theme` 文件。包内含主题清单、样式和美术资源。其他版本的运行时可能缺少滚动暂停、水波和归航控制面板等功能。
+
+| 外观 | 下载 5.3.0 | 主题 ID |
+| --- | --- | --- |
+| 深色 | [归航 · 夜航](https://raw.githubusercontent.com/castlale/guihang-codex-theme/main/packages/Guihang-Night-5.3.0.codex-theme) | `diana-night` |
+| 浅色 | [归航 · 地月通信](https://raw.githubusercontent.com/castlale/guihang-codex-theme/main/packages/Diana-Communication-5.3.0.codex-theme) | `diana-porcelain` |
+
+## 构建与验证
+
+[基础样式](src/base.css) 和 [地月轨道](src/orbits.mjs) 由两版共用。[夜航构建脚本](src/night.mjs) 负责配色映射，再叠加 [深色界面样式](src/night.css)。生成文件位于 `studio/themes/`。
 
 ```sh
 npm run build
@@ -43,10 +66,18 @@ npm test
 npm run packtheme
 ```
 
-- 编辑 `src/base.css` 和 `src/orbits.mjs` 后运行构建。生成的样式保存在 `studio/themes/diana-porcelain/theme.css`。
-- `npm test` 对比随仓库发布的主题包与构建结果，并运行核心、额度和平台测试。若有意修改主题，请在发布前同步更新包和版本号。
-- `npm run packtheme` 输出到 `dist/`。导出时间会变化，包内容校验会忽略时间戳。
-- 可选界面测试需本机安装 Chrome 并提供 Playwright。运行 `npm install --no-save --package-lock=false playwright@1.62.1` 后执行 `npm run test:ui`，测试覆盖 11 组尺寸、轨道半径、窄屏隐藏与页面溢出。生成的模拟截图保存在 `qa/`。
+构建会对两版执行预检。测试会比较构建结果与 `packages/` 中的发布包，并运行核心、额度和平台检查。导出文件保存在 `dist/`，比对时忽略导出时间。
+
+如需测试界面或重新生成本页预览，请先安装 Chrome，再运行以下命令。
+
+```sh
+npm install --no-save --package-lock=false playwright@1.62.1
+npm run test:ui
+npm run preview
+```
+
+界面测试分别检查两版在 11 种尺寸下的轨道位置、窄屏隐藏和横向溢出，测试截图保存在 `qa/`。`npm run preview` 会重建 `docs/` 中的四张预览图。
+
 
 ## 本机数据与来源
 

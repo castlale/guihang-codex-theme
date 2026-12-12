@@ -2,16 +2,18 @@
   "name": "guihang-codex-theme",
   "version": "5.3.0",
   "private": true,
-  "description": "归航 · 地月通信，适用于 Codex 桌面客户端的浅色主题",
+  "description": "归航，适用于 Codex 桌面客户端的地月通信与夜航双主题",
   "engines": {
     "node": ">=22.15.0"
   },
   "scripts": {
-    "build": "node src/orbits.mjs && node studio/scripts/preflight-theme.mjs --theme diana-porcelain",
-    "packtheme": "npm run build && node studio/scripts/export-theme.mjs --theme diana-porcelain --output dist/Diana-Communication-5.3.0.codex-theme --force",
+    "build": "node src/orbits.mjs && node src/night.mjs && node studio/scripts/preflight-theme.mjs --theme diana-porcelain && node studio/scripts/preflight-theme.mjs --theme diana-night",
+    "packtheme": "npm run build && node studio/scripts/export-theme.mjs --theme diana-porcelain --output dist/Diana-Communication-5.3.0.codex-theme --force && node studio/scripts/export-theme.mjs --theme diana-night --output dist/Guihang-Night-5.3.0.codex-theme --force",
     "test": "node test/package.mjs && node studio/scripts/self-test.mjs && node studio/scripts/usage-provider-test.mjs && node studio/scripts/platform-runtime-test.mjs",
-    "test:ui": "node test/viewport.cjs",
+    "test:ui": "node test/viewport.cjs && node test/viewport.cjs --night",
+    "preview": "node test/viewport.cjs --preview && node test/viewport.cjs --night --preview",
     "start": "node studio/scripts/theme.mjs use diana-porcelain",
+    "night": "node studio/scripts/theme.mjs use diana-night",
     "panel": "node studio/scripts/theme.mjs web",
     "restore": "node studio/scripts/theme.mjs restore"
   }

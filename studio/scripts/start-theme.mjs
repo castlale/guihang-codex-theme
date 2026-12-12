@@ -5,6 +5,7 @@ import net from "node:net";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { rememberEdition } from "./diana-settings.mjs";
 import { loadTheme } from "./theme-core.mjs";
 import { findBundledCodex, findOfficialApp, officialAppPids, requestOfficialAppQuit, securePrivateDirectory, securePrivateFile, statePathFor, stateRootFor } from "./platform-runtime.mjs";
 import { stopThemeWatcher, stopThemeWatchers } from "./runtime-lifecycle.mjs";
@@ -161,6 +162,7 @@ if (!verified) {
   await fs.rm(statePath, { force: true });
   throw new Error(`Theme was injected but live verification failed. See ${path.join(stateRoot, "watcher-error.log")}`);
 }
+if (!options.profilePath) await rememberEdition(stateRoot, theme.manifest.id);
 if (options.screenshot) {
   let captured = false;
   for (let attempt = 0; attempt < 3 && !captured; attempt += 1) {

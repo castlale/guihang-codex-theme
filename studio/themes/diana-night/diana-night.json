@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "engine": "codex-theme-studio",
+  "id": "diana-night",
+  "displayName": "归航 · 夜航",
+  "version": "5.3.0",
+  "css": "theme.css",
+  "art": "background.png",
+  "design": {
+    "mode": "dark",
+    "direction": "custom",
+    "palette": {
+      "accent": "#61B8EE",
+      "support": "#D8A936",
+      "surface": "#16191B",
+      "ink": "#C3CDCB"
+    },
+    "shape": {
+      "radius": 14,
+      "shadow": "soft"
+    }
+  },
+  "appearance": {
+    "designedFor": "dark",
+    "switchPolicy": "prompt",
+    "message": "夜航适配深色外观。原生编辑器如仍显示浅色，请将 Codex 外观切换为深色。"
+  },
+  "quality": {
+    "score": 100,
+    "grade": "excellent",
+    "minimumRatio": 1.51,
+    "checks": [
+      {
+        "id": "body",
+        "ratio": 10.86,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "panelText",
+        "ratio": 9.12,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "secondaryText",
+        "ratio": 4.62,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "accent",
+        "ratio": 6.78,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "id": "support",
+        "ratio": 6.82,
+        "target": 3,
+        "pass": true
+      },
+      {
+        "id": "accentText",
+        "ratio": 8.37,
+        "target": 4.5,
+        "pass": true
+      },
+      {
+        "id": "border",
+        "ratio": 1.51,
+        "target": 1.5,
+        "pass": true
+      }
+    ]
+  },
+  "corrections": [],
+  "background": {
+    "source": "generated",
+    "position": "right bottom",
+    "veil": 0.8,
+    "prompt": "石墨灰舱室与深蓝操作栏，地月轨道以舷窗金标记信号。"
+  },
+  "decorations": {
+    "density": "standard",
+    "sidebarWidget": {
+      "enabled": false,
+      "content": "static",
+      "icon": "✦",
+      "eyebrow": "DIANA / 04",
+      "title": "LUNAR ORBIT",
+      "caption": "Diana"
+    },
+    "cornerCard": {
+      "enabled": true,
+      "content": "static",
+      "icon": "✧",
+      "eyebrow": "PRAGMATA",
+      "title": "DIANA",
+      "caption": "D-I-0336-7"
+    }
+  },
+  "copy": {
+    "brandTitle": "归航 · 夜航",
+    "brandSubtitle": "Codex Theme Studio",
+    "signature": "DIANA   /   D-I-0336-7",
+    "tagline": "DIANA   /   D-I-0336-7",
+    "projectPrefix": "选择项目 · ",
+    "projectLabel": "选择项目",
+    "ribbon": "✧"
+  },
+  "baseTheme": {
+    "mode": "dark",
+    "codeTheme": "codex",
+    "accent": "#61B8EE",
+    "contrast": 140,
+    "ink": "#C3CDCB",
+    "surface": "#16191B",
+    "opaqueWindows": true,
+    "fonts": {
+      "windowsCode": "Cascadia Code",
+      "windowsUi": "Microsoft YaHei UI",
+      "macCode": "SF Mono",
+      "macUi": "PingFang SC"
+    },
+    "semanticColors": {
+      "diffAdded": "#204337",
+      "diffRemoved": "#4A2833",
+      "skill": "#D8A936"
+    }
+  }
+}

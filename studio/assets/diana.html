@@ -73,6 +73,24 @@ footer{flex-wrap:wrap;margin-top:auto;padding-top:20px}
 }
 @media(max-width:480px){nav svg,header svg{display:none}nav button{font-size:13px;padding:6px 10px}.actions{gap:3px}header{gap:4px}.art img{width:138px}.swatches{flex-wrap:wrap}select{min-width:95px}footer button{font-size:13px}}
 body,button,input,select,option,.brand{font-family:"AaManYuShouXieTijf","Aa漫语手写体（简繁）","Microsoft YaHei UI",sans-serif}
+html.night{color-scheme:dark;--ink:#C3CDCB;--muted:#91A3A5;--blue:#61B8EE;--line:#324046;background:#0F1012}
+.night body[data-accent=ink]{--blue:#9fb9d8}
+.night main{background:#202526;border-color:var(--line);box-shadow:0 20px 60px -35px #030912}
+.night aside{background:linear-gradient(155deg,#252B2C,#16191B);border-color:var(--line)}
+.night .art img{opacity:.74}
+.night :is(header button,nav button,select,.track){background:#252B2C;border-color:#324046}
+.night .row{border-color:var(--line)}
+.night button:enabled:hover{background-color:#283865}
+.night :is(.primary,.primary:enabled:hover,nav button[aria-pressed=true],#pause[aria-pressed=true]){background:var(--blue);color:#202526}
+.night input:not(:checked){background:#41526a}
+.night input:checked:before{background:#0F1012}
+.night #note.error{color:#f1978b}
+.night .swatches i:nth-child(1){background:#0F1012!important}
+.night .swatches i:nth-child(2){background:#16191B!important}
+.night .swatches i:nth-child(3){background:#252B2C!important}
+.night .swatches i:nth-child(5){background:#D8A936!important}
+.night nav button[aria-pressed=true]{background:#334D8C;color:#DFEAF8}
+.night .primary{background:#D8A936;color:#0F1012}
 </style>
 <main>
 <aside><div class="brand"><i class="mark"></i>DIANA / 04</div>
@@ -95,6 +113,16 @@ body,button,input,select,option,.brand{font-family:"AaManYuShouXieTijf","Aa漫�
 <script>
 const $=s=>document.querySelector(s),owner=crypto.randomUUID(),token=location.hash.slice(1);
 const fields={},labels={};
+let night=false;
+function edition(id){
+ night=id==='diana-night';
+ document.documentElement.classList.toggle('night',night);
+ $('.sub').textContent=night?'夜航　·　Codex 深色主题':'地月通信　·　Codex 浅色主题';
+ $('#look>p').textContent=night?'石墨灰衬托正文，深蓝区分操作，金色标记轨道信号。':'用暖白区分层次，蓝色指引当前操作。';
+ const name=night?'夜色陶瓷':'暖白陶瓷';
+ labels.ceramic.querySelector('b').textContent=name;
+ fields.ceramic.setAttribute('aria-label',name);
+}
 const spec=[
  ['look','ceramic','暖白陶瓷','让输入框略高于画布，保留一层轮廓。'],
  ['look','portrait','戴安娜肖像','仅在宽屏首页、右侧有足够空位时显示。'],
@@ -155,7 +183,7 @@ function show(){
  document.body.dataset.pause=pause;document.body.dataset.accent=draft.accent;
  $('#pause span').textContent=pause?'恢复主题动效':'暂停所有动效';
  $('#pause').setAttribute('aria-pressed',pause);
- $('#summary').textContent='地月通信 5.3.0　·　'+(pause?'已暂停':matchMedia('(prefers-reduced-motion: reduce)').matches?'系统减弱动效':'水波'+fields.water.selectedOptions[0].textContent);
+ $('#summary').textContent=(night?'夜航':'地月通信')+' 5.3.0　·　'+(pause?'已暂停':matchMedia('(prefers-reduced-motion: reduce)').matches?'系统减弱动效':'水波'+fields.water.selectedOptions[0].textContent);
 }
 async function api(action,values,keepalive=false){
  const r=await fetch('/api/diana',{method:'POST',headers:{'x-cts-token':token,'content-type':'application/json'},body:JSON.stringify({action,values,version,owner}),keepalive,signal:AbortSignal.timeout(12000)});
@@ -168,6 +196,7 @@ async function send(action,values){
  try{
    const data=await api(action,values);
    if(order!==serial)return;
+   edition(data.activeTheme);
    if(data.trial&&!data.mine)throw Error('另一个面板正在试用，请稍候');
    const changed=!connected||version!==data.revision;
    connected=true;saved=data.saved;defaults=data.defaults;version=data.revision;trial=data.mine;

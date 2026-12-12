@@ -4,7 +4,7 @@
   const DECORATIONS_ID = "codex-theme-studio-decorations";
   const MARKER = "codex-theme-studio-skin";
   window.__CODEX_THEME_STUDIO_DISABLED__ = false;
-  const prefs=theme.id==="diana-porcelain" && ["4.0.0","4.1.0","4.1.1","5.0.0","5.1.0","5.2.0","5.3.0"].includes(theme.version) ? theme.diana : null;
+  const prefs=["diana-porcelain","diana-night"].includes(theme.id) && ["4.0.0","4.1.0","4.1.1","5.0.0","5.1.0","5.2.0","5.3.0"].includes(theme.version) ? theme.diana : null;
 
 // Fixed, local Theme Studio extension. No theme-supplied scripts or data access.
 function createDianaRipple() {
@@ -424,7 +424,7 @@ function createDianaRipple() {
     if(prefs)document.documentElement.setAttribute(attr,String(prefs[key]));
     else document.documentElement.removeAttribute(attr);
   }
-  if(prefs || previous?.themeId==="diana-porcelain") document.getElementById(DECORATIONS_ID)?.remove();
+  if(prefs || ["diana-porcelain","diana-night"].includes(previous?.themeId)) document.getElementById(DECORATIONS_ID)?.remove();
   previous?.water?.dispose();
   document.documentElement.classList.remove("diana-portrait-on");
   previous?.observer?.disconnect();
@@ -886,6 +886,8 @@ function createDianaRipple() {
       buckets.forEach((b,i)=>{if(CSS.highlights.get(names[i])===b)CSS.highlights.delete(names[i])});
     }};
   }
+  // A palette can change without a version bump. Compare only on injection, never on scroll.
+  let initialStyleCheck = true;
   const ensure = () => {
     window[STATE_KEY]?.effects?.attach();
     if (window.__CODEX_THEME_STUDIO_DISABLED__) return;
@@ -904,10 +906,12 @@ function createDianaRipple() {
       style.id = STYLE_ID;
       (document.head || root).appendChild(style);
     }
-    if (style.dataset.themeVersion !== `${theme.id}@${theme.version}`) {
+    if (style.dataset.themeVersion !== `${theme.id}@${theme.version}` ||
+        (initialStyleCheck && style.textContent !== cssText)) {
       style.textContent = cssText;
       style.dataset.themeVersion = `${theme.id}@${theme.version}`;
     }
+    initialStyleCheck = false;
 
     // During a conversation, streamed tokens and virtual list rows do not affect a home-only canvas.
     if (smoothDiana && !(prefs?.sidebar && prefs.quota) && !document.querySelector('[data-testid="home-icon"],[class*="HomeComposer-"],.codex-theme-home-shell') && document.getElementById(DECORATIONS_ID)?.hidden) return;

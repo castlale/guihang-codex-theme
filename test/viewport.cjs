@@ -59,17 +59,41 @@ function view([title,user,answer]){return base+layout+`<main data-app-shell-main
  footer{font-size:18px;height:36px}[contenteditable]{min-height:58px}
  }
  `});
- const theme=folder+'/themes/diana-porcelain/';const manifest=JSON.parse(read(theme+'diana-porcelain.json'));
+ const id=process.argv.includes('--night')?'diana-night':'diana-porcelain';
+ const theme=folder+'/themes/'+id+'/';const manifest=JSON.parse(read(theme+id+'.json'));
  manifest.diana={...(await import('../studio/scripts/diana-settings.mjs')).defaults};
  const renderer=read(folder+'/assets/renderer-inject.js').split('})(__CTS_CSS_JSON__')[0]+'})';
- await p.evaluate(renderer+'('+[read(theme+'theme.css'),null,manifest,null].map(x=>JSON.stringify(x)).join(',')+')');
+ const inject=renderer+'('+[read(theme+'theme.css'),null,manifest,null].map(x=>JSON.stringify(x)).join(',')+')';
+ await p.evaluate(inject);
  await p.evaluate(()=>document.fonts.ready);
+ if(process.argv.includes('--preview')){
+  const name=id==='diana-night'?'night':'conversation';
+  for(const [width,height,suffix] of [[1540,856,''],[830,600,'-compact']]){
+   await p.setViewportSize({width,height});
+   if(suffix){
+    await p.goto('about:blank');
+    await p.setContent(view(scenes[0]));
+    await p.evaluate(inject);
+   }
+   await p.evaluate(async()=>{
+    await document.fonts.ready;
+    // Capture settled colors and the same orbit position in both editions.
+    for(const a of document.getAnimations()){
+     if(a instanceof CSSTransition) a.finish();
+     if(a.animationName?.startsWith('lunar-')){a.pause();a.currentTime=14000}
+    }
+   });
+   assert(await p.evaluate(()=>document.querySelector('[data-composer-placement]').getBoundingClientRect().bottom<=innerHeight && document.body.scrollWidth<=innerWidth));
+   await p.screenshot({path:'docs/'+name+suffix+'.png'});
+  }
+  return;
+ }
  for(const [w,h,expected] of [[2182,1360,515],[2120,1180,396],[1950,960,342],[1760,780,285],[1678,1408,396],[1570,700,220],[1540,1000,285],[1290,1000,0],[857,707,0],[1200,810,0],[412,840,0]]){
   await p.setViewportSize({width:w,height:h});await p.waitForTimeout(130);
   const r=await p.evaluate(()=>{const root=document.querySelector('[data-request-input-activity-root]'),style=getComputedStyle(root),m=document.querySelector('[data-rail-chat-transcript]').getBoundingClientRect();return {ver:document.documentElement.dataset.codexThemeStudioVersion,overflow:document.body.scrollWidth>innerWidth,gap:m.left,plate:parseInt(style.getPropertyValue('--plate-size'))||0,images:style.backgroundImage.split('data:image/svg+xml').length-1}});
   console.log(w,h,r.ver,r.gap,r.plate,r.images,r.overflow);
   assert.equal(r.ver,manifest.version);assert.equal(r.overflow,false);assert.equal(r.plate,expected);assert.equal(r.images,r.plate?2:0);assert(r.plate<=r.gap);if(w===1678)assert.equal(r.gap,471);
-  const name='conversation-';
+  const name=id==='diana-night'?'night-':'conversation-';
     const info=await p.evaluate(()=>{
     const el=document.querySelector('[data-request-input-activity-root]'),width=el.clientWidth, size=parseFloat(getComputedStyle(el).getPropertyValue('--plate-size'))||0;
     const anim=document.getAnimations().filter(a=>a.animationName?.startsWith('lunar-'));

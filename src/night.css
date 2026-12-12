@@ -1,0 +1,166 @@
+/* Night-specific desktop surfaces. Keep native geometry and ANSI colors. */
+html.codex-theme-studio-skin,
+html.codex-theme-studio-skin body,
+html.codex-theme-studio-skin [data-app-shell-frame],
+html.codex-theme-studio-skin aside.app-shell-left-panel {
+  color-scheme:dark!important;
+  --codex-base-ink:#C3CDCB!important;
+  --codex-base-surface:#16191B!important;
+  --codex-base-accent:#61B8EE!important;
+  --app-color-background-surface:#16191B!important;
+  --app-color-background-application-menu:#252B2C!important;
+  --app-color-foreground-application-menu:#c6d3e2!important;
+  --app-color-text-foreground:#C3CDCB!important;
+  --app-color-text-foreground-secondary:#adbed2!important;
+  --app-color-text-foreground-tertiary:#91A3A5!important;
+  --app-color-icon-primary:#c4d2e2!important;
+  --app-color-icon-secondary:#a7b9d0!important;
+  --app-color-icon-tertiary:#91A3A5!important;
+  --app-color-text-accent:#61B8EE!important;
+  --app-color-icon-accent:#61B8EE!important;
+  --app-color-background-accent:#283865!important;
+  --app-color-background-accent-hover:#283865!important;
+  --app-color-background-editor-opaque:#202526!important;
+  --app-color-background-elevated-primary:#252B2C!important;
+  --app-color-background-elevated-secondary:#252B2C!important;
+  --app-color-background-elevated-primary-opaque:#252B2C!important;
+  --app-color-background-elevated-secondary-opaque:#252B2C!important;
+  --app-color-background-elevated-tertiary-opaque:#252B2C!important;
+  --app-color-text-button-secondary:#c4d3e7!important;
+  --app-color-text-button-tertiary:#c4d3e7!important;
+  --app-color-background-button-secondary:#213045!important;
+  --app-color-background-button-tertiary-hover:#25354b!important;
+  --app-color-border:#324046!important;
+  --app-color-border-light:#29374a!important;
+  --app-color-border-heavy:#435a78!important;
+  --color-surface:#16191B!important;
+  --color-bg-surface:#16191B!important;
+  --color-surface-canvas:#16191B!important;
+  --color-surface-secondary:#202526!important;
+  --color-surface-tertiary:#252B2C!important;
+  --color-surface-elevated:#252B2C!important;
+  --color-surface-elevated-secondary:#1e2938!important;
+  --color-surface-card:#252B2C!important;
+  --color-surface-recovery:#252B2C!important;
+  --color-background-control-opaque:#202d3e!important;
+  --color-background-composer-action-bar:#334D8C!important;
+  --color-background-composer-primary:#252B2C!important;
+  --color-background-primary-soft:#213045!important;
+  --color-background-primary-soft-alpha:#1b2636f5!important;
+  --color-background-secondary-soft:#1a2737!important;
+  --color-background-secondary-soft-alpha:#1a2737ed!important;
+  --color-background-neutral-soft-alpha:#1d2938ed!important;
+  --color-background-execution-output:#131e2b!important;
+  --color-background-page-search:#252B2C!important;
+  --color-background-home-suggestion-hover:#20334a!important;
+  --color-background-mode-toggle-track:#263548!important;
+  --color-background-primary-ghost-hover:#8ebcff19!important;
+  --color-background-primary-soft-hover:#293b52!important;
+  --color-background-primary-soft-active:#324963!important;
+  --color-background-secondary-ghost-hover:#8ebcff16!important;
+  --color-background-secondary-soft-hover:#293b52!important;
+  --color-background-secondary-soft-active:#324963!important;
+  --color-background-button-outline-hover:#8ebcff19!important;
+  --color-background-primary-solid:#a7c9f5!important;
+  --color-background-neutral-solid:#bcd1ee!important;
+  --color-background-secondary-solid:#283b52!important;
+  --color-background-secondary-solid-active:#3a5270!important;
+  --color-background-secondary-solid-hover:#324660!important;
+  --color-token-bg-primary:#0F1012!important;
+  --color-token-bg-secondary:#202526!important;
+  --color-token-bg-tertiary:#202526!important;
+  --color-token-bg-fog:#8ebcff0b!important;
+  --color-token-text-code-block-background:#202526!important;
+  --color-token-dropdown-background:#252B2C!important;
+  --color-token-dropdown-foreground:#C3CDCB!important;
+  --color-token-interactive-bg-secondary-selected:#283865!important;
+  --color-token-interactive-bg-secondary-hover:#1c2939!important;
+  --color-token-interactive-border-focus:#61B8EE!important;
+  --color-token-scrollbar-slider-background:#9ab3d040!important;
+  --color-token-scrollbar-slider-hover-background:#9ab3d06b!important;
+  --color-token-scrollbar-slider-active-background:#9ab3d087!important;
+  --color-text:#C3CDCB!important;
+  --color-text-prose:#C3CDCB!important;
+  --color-text-emphasis:#e2ebf6!important;
+  --color-text-primary:#C3CDCB!important;
+  --color-text-primary-ghost:#C3CDCB!important;
+  --color-text-primary-ghost-hover:#e1ebf7!important;
+  --color-text-primary-outline:#c7d6e8!important;
+  --color-text-primary-outline-hover:#e4ecfa!important;
+  --color-text-primary-soft:#d8e6f8!important;
+  --color-text-primary-solid:#0F1012!important;
+  --color-text-neutral-solid:#0F1012!important;
+  --color-text-inverse:#0F1012!important;
+  --color-text-primary-surface:#C3CDCB!important;
+  --color-text-secondary-ghost:#acbbd0!important;
+  --color-text-secondary-ghost-hover:#d6e2f3!important;
+  --color-text-secondary-outline-hover:#d6e2f3!important;
+  --color-text-secondary-soft:#b8cbe2!important;
+  --color-text-secondary-soft-alt:#b8cbe2!important;
+  --color-text-secondary-solid:#c5d8ec!important;
+  --color-text-disabled:#7a8ba1!important;
+  --color-text-tertiary:#91A3A5!important;
+  --color-text-toolbar-action:#b7c5d7!important;
+  --color-text-button-outline:#c4d5e7!important;
+  --color-text-user-message:#dfeaf8!important;
+  --color-text-composer-primary:#C3CDCB!important;
+  --color-text-execution-output:#C3CDCB!important;
+  --color-text-execution-output-label:#acbdd3!important;
+  --color-text-mode-toggle-primary:#A0C5D8!important;
+  --color-token-text-tertiary:#91A3A5!important;
+  --color-token-foreground:#C3CDCB!important;
+  --color-token-description-foreground:#a1b2c9!important;
+  --color-border-primary-outline:#425369!important;
+  --color-border-secondary-outline:#324046!important;
+  --color-border-strong:#455973!important;
+  --color-border-subtle:#263546!important;
+  --color-token-border-heavy:#455973!important;
+  --color-token-border-light:#28384d!important;
+  --color-codex-description:#a4b4ca!important;
+  --color-codex-editor-cursor:#61B8EE!important;
+  --color-codex-editor-inline-code-background:#252B2C!important;
+  --color-codex-editor-inline-code-foreground:#A0C5D8!important;
+  --color-codex-terminal-background:#202526!important;
+  --color-codex-terminal-foreground:#C3CDCB!important;
+  --color-codex-icon:#aebed2!important;
+  --color-codex-icon-active:#61B8EE!important;
+}
+html.codex-theme-studio-skin main[data-app-shell-main-surface]:not(.codex-theme-home-shell) {
+  background:#16191B!important;
+  color:#C3CDCB!important;
+}
+html.codex-theme-studio-skin main.codex-theme-home-shell {
+  --paper:radial-gradient(ellipse at 86% 106%,#19283c 0%,transparent 52%),#16191B;
+  --signal-mark:none;
+}
+html.codex-theme-studio-skin aside.app-shell-left-panel :is(.text-default,.text-emphasis,[role=treeitem],[data-sidebar-thread-item]) {
+  --color-text:#c4d1e2!important;
+  --color-text-emphasis:#d6e3f5!important;
+}
+html.codex-theme-studio-skin [data-composer-placement=thread] [data-composer-leading-controls] > button:enabled svg {
+  color:#14315f!important;
+}
+html.codex-theme-studio-skin [data-codex-composer] [data-placeholder]::before {
+  color:#94a7bf!important;
+}
+html.codex-theme-studio-skin #diana-glyph-water {
+  --water-ink:#7693b7;--water-wave:#90baf5;--water-idle:.68;
+}
+html.codex-theme-studio-skin [data-rail-chat-transcript] [data-code-block] > [data-markdown-copy]:first-child {
+  color:#c6d8ed!important;
+}
+html.codex-theme-studio-skin [data-code-block-source] {
+  color:#C3CDCB;
+}
+html.codex-theme-studio-skin [data-code-block-source] span[style*="--shiki-dark"] {
+  color:var(--shiki-dark)!important;
+}
+html.codex-theme-studio-skin [data-rail-chat-transcript] [data-user-message-bubble]{
+  box-shadow:inset 0 0 0 1px #35506e,0 2px 0 #080c1240;
+}
+html.codex-theme-studio-skin [data-composer-placement=thread] [class^="ComposerLayoutRoot-"] {
+  --dock:#334D8C;
+}
+html.codex-theme-studio-skin [data-composer-placement=thread] [data-codex-composer] {caret-color:#a1caff}
+html.codex-theme-studio-skin ::selection {color:#edf4ff;background:#32537a}
+html.codex-theme-studio-skin #codex-theme-studio-switcher .cts-switch-action:first-child{color:#0F1012}

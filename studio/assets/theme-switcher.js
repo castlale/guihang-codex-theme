@@ -35,7 +35,7 @@
     const state=window.__CODEX_THEME_STUDIO_STATE__;
     const card=document.querySelector('.cts-sidebar-widget[data-content="quota"]');
     const usage=state?.usage;
-    const fallback=state?.themeId==="diana-porcelain" && card?.hidden && card.dataset.hiddenReason==="no-safe-gap";
+    const fallback=["diana-porcelain","diana-night"].includes(state?.themeId) && card?.hidden && card.dataset.hiddenReason==="no-safe-gap";
     const windowData=usage?.primary??usage?.individual??usage?.secondary;
     const percent=windowData?.remainingPercent;
     const ready=fallback&&usage?.status==="ready"&&usage.staleAt>Date.now()&&Number.isFinite(percent);
@@ -88,7 +88,7 @@
   const render = async () => {
     try {
       const data = await request("themes"); list.replaceChildren(); current.textContent = data.activeTheme || "NATIVE";
-      settings.hidden=data.activeTheme!=="diana-porcelain";
+      settings.hidden=!["diana-porcelain","diana-night"].includes(data.activeTheme);
       for (const item of data.themes) {
         const option = document.createElement("button"); option.type = "button"; option.className = "cts-switch-item";
         option.textContent = `${item.designedFor === "dark" ? "◐" : "◑"}  ${item.displayName}`;

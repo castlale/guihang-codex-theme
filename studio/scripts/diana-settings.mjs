@@ -2,6 +2,16 @@ import fs from "node:fs/promises";
 import { securePrivateFile } from "./platform-runtime.mjs";
 
 export const id = "diana-porcelain";
+export const isGuihang = value => value === id || value === "diana-night";
+
+// state.json is transient. Save only a verified edition, never the manager token.
+export async function rememberEdition(folder, value) {
+  if (!isGuihang(value)) return;
+  const file = folder + "/guihang-edition.txt";
+  const tmp = file + "." + process.pid + ".tmp";
+  await fs.writeFile(tmp, value + "\n", {mode:0o600});
+  await fs.rename(tmp, file);
+}
 export const defaults = Object.freeze({
   paused:false, ceramic:true, portrait:true, accent:"cobalt", water:"light",
   caret:false, stream:false, quota:false, sidebar:false

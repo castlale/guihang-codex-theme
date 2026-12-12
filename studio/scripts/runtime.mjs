@@ -7,7 +7,7 @@ import { startThemeControl } from "./theme-control-server.mjs";
 import { openLoopbackUrl, securePrivateFile, statePathFor } from "./platform-runtime.mjs";
 import { acquireWatcherLock, releaseWatcherLock } from "./runtime-lifecycle.mjs";
 import { CodexUsageProvider } from "./usage-provider.mjs";
-import { settings, defaults, id as dianaId } from "./diana-settings.mjs";
+import { settings, defaults, isGuihang, rememberEdition } from "./diana-settings.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -149,7 +149,7 @@ async function loadPayload(reference, usage = unavailableUsage(), preferences=de
       cornerCard: { enabled: false, icon: "", eyebrow: "", title: "", caption: "" },
     },
   };
-  if(publicTheme.id===dianaId && ["4.0.0","4.1.0","4.1.1","5.0.0","5.1.0","5.2.0","5.3.0"].includes(publicTheme.version)){
+  if(isGuihang(publicTheme.id) && ["4.0.0","4.1.0","4.1.1","5.0.0","5.1.0","5.2.0","5.3.0"].includes(publicTheme.version)){
     publicTheme.diana=preferences;
     publicTheme.decorations.sidebarWidget={...publicTheme.decorations.sidebarWidget,enabled:preferences.quota && preferences.sidebar,content:preferences.quota && preferences.sidebar?"quota":"static"};
   }
@@ -395,6 +395,7 @@ async function runWatch(options) {
           await applyToLiveSessions((session) => applyCurrent(session, false));
           await verifyCurrent();
           await saveActive(payload);
+          if (options.port === 9335) await rememberEdition(path.dirname(statePath),payload.theme.id);
           prefs.cancel();
           return { activeTheme: payload.theme.id, themes: await listThemes(), designedFor: (await loadTheme(themeId)).manifest.appearance?.designedFor ?? "light" };
         } catch (error) {
@@ -424,11 +425,11 @@ async function runWatch(options) {
       });
   if (control) {
     const adjust = body=>enqueue(async()=>{
-      if(!payload?.theme?.diana) throw Error("请先在主题库启用归航 · 白瓷");
+      if(!payload?.theme?.diana) throw Error("请先在主题库启用归航");
       const applySettings=async(next,persist)=>{
         const previous=payload;
         try {
-          payload=await loadPayload(dianaId,unavailableUsage(),next);
+          payload=await loadPayload(previous.theme.id,unavailableUsage(),next);
           syncUsageProvider();
           await applyToLiveSessions(session=>applyCurrent(session,false));
           await verifyCurrent();
@@ -442,7 +443,7 @@ async function runWatch(options) {
       };
       const config=await prefs.handle(body,applySettings,adjust);
       const {status,updatedAt,staleAt,primary,secondary,individual}=usageSnapshot;
-      return {...config,usage:usesQuota(payload)?{status,updatedAt,staleAt,primary,secondary,individual}:null};
+      return {...config,activeTheme:payload.theme.id,usage:usesQuota(payload)?{status,updatedAt,staleAt,primary,secondary,individual}:null};
     });
     controlServer = await startThemeControl({
       adjust,
