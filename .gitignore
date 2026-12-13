@@ -11,5 +11,9 @@ dist/
 *.pfx
 state.json
 diana-porcelain.v1.json
+guihang-edition.txt
+windows/*.exe
+windows/*.ico
+*.lnk
 .DS_Store
 Thumbs.db

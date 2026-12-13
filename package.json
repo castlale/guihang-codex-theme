@@ -9,7 +9,9 @@
   "scripts": {
     "build": "node src/orbits.mjs && node src/night.mjs && node studio/scripts/preflight-theme.mjs --theme diana-porcelain && node studio/scripts/preflight-theme.mjs --theme diana-night",
     "packtheme": "npm run build && node studio/scripts/export-theme.mjs --theme diana-porcelain --output dist/Diana-Communication-5.3.0.codex-theme --force && node studio/scripts/export-theme.mjs --theme diana-night --output dist/Guihang-Night-5.3.0.codex-theme --force",
-    "test": "node test/package.mjs && node studio/scripts/self-test.mjs && node studio/scripts/usage-provider-test.mjs && node studio/scripts/platform-runtime-test.mjs",
+    "test": "node test/package.mjs && node test/launcher.mjs && node studio/scripts/self-test.mjs && node studio/scripts/usage-provider-test.mjs && node studio/scripts/platform-runtime-test.mjs",
+    "build:launcher": "node windows/build-launcher.mjs",
+    "launch": "node windows/launch-guihang.mjs",
     "test:ui": "node test/viewport.cjs && node test/viewport.cjs --night",
     "preview": "node test/viewport.cjs --preview && node test/viewport.cjs --night --preview",
     "start": "node studio/scripts/theme.mjs use diana-porcelain",
