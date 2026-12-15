@@ -1,6 +1,15 @@
+# Homeward for Codex
+
+A lunar theme for Codex on Windows with orbital lights, text ripples, and a local theme control panel.
+
+[Download the theme](https://github.com/castlale/homeward-codex-theme/archive/refs/heads/main.zip)
+
+<details>
+<summary>简体中文</summary>
+
 # 归航 · Codex 桌面主题
 
-**5.3.0**　[下载完整项目](https://github.com/castlale/guihang-codex-theme/archive/refs/heads/main.zip) · [安装与切换](#安装与切换) · [Windows 启动器](#windows-启动器) · [仅下载主题包](#仅下载主题包)
+**5.3.0**　[下载完整项目](https://github.com/castlale/homeward-codex-theme/archive/refs/heads/main.zip) · [安装与切换](#安装与切换) · [Windows 启动器](#windows-启动器) · [仅下载主题包](#仅下载主题包)
 
 白天用暖白和钴蓝的「地月通信」，夜晚切到石墨灰和深蓝的「夜航」。两版共用一套排版和动效设置。宽屏时，两颗金色光点沿阅读区两侧的地月轨道移动。缩小窗口，轨道自动收起，给正文和输入框留出空间。
 
@@ -30,7 +39,7 @@
 
 在 Windows 桌面端和 Node.js 24 上验证。使用完整项目可获得轨道动效、首页字符水波和控制面板，无需安装 npm 依赖。
 
-1. [下载项目 ZIP](https://github.com/castlale/guihang-codex-theme/archive/refs/heads/main.zip) 并解压，或克隆仓库。打开含有 `package.json` 的文件夹，在这里启动终端。
+1. [下载项目 ZIP](https://github.com/castlale/homeward-codex-theme/archive/refs/heads/main.zip) 并解压，或克隆仓库。打开含有 `package.json` 的文件夹，在这里启动终端。
 2. 首次启用前请保存工作并正常退出 Codex。若已有其他 Theme Studio 管理器运行，请先用原管理器恢复原生外观并停止服务，避免连接到旧版。
 3. 选择下表中的一条启动命令。建议将 Codex 原生外观也设为对应的深色或浅色，让编辑器和终端与主题一致。
 
@@ -69,8 +78,8 @@
 
 | 外观 | 下载 5.3.0 | 主题 ID |
 | --- | --- | --- |
-| 深色 | [归航 · 夜航](https://raw.githubusercontent.com/castlale/guihang-codex-theme/main/packages/Guihang-Night-5.3.0.codex-theme) | `diana-night` |
-| 浅色 | [归航 · 地月通信](https://raw.githubusercontent.com/castlale/guihang-codex-theme/main/packages/Diana-Communication-5.3.0.codex-theme) | `diana-porcelain` |
+| 深色 | [归航 · 夜航](https://raw.githubusercontent.com/castlale/homeward-codex-theme/main/packages/Guihang-Night-5.3.0.codex-theme) | `diana-night` |
+| 浅色 | [归航 · 地月通信](https://raw.githubusercontent.com/castlale/homeward-codex-theme/main/packages/Diana-Communication-5.3.0.codex-theme) | `diana-porcelain` |
 
 ## 构建与验证
 
@@ -100,3 +109,5 @@ npm run preview
 Theme Studio 在本机使用回环调试连接和控制服务。只在可信设备上运行，请勿转发端口或分享本地管理器的状态文件与访问令牌。Windows 默认状态目录为 `%LOCALAPPDATA%\CodexThemeStudio`。额度显示默认关闭，启用后读取本机客户端提供的额度状态。
 
 `studio/` 包含基于 Codex Theme Studio 修改的运行时与控制面板，保留了 [上游 MIT 许可及版权声明](studio/LICENSE)。本项目为非官方主题，首页人物图为主题创作素材。仓库不包含商业字体文件，未安装对应手写字体时使用系统回退字体。
+
+</details>
